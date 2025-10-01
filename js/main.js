@@ -1,22 +1,41 @@
 let turn = 'x';
-let title = document.querySelector('.title')
+var title = document.querySelector('.title')
 let squares = [];
+
+// ده الكسابن
 function end(num1,num2,num3){
-     title.innerHTML = `${'you'} win`;
- document.getElementById('item' +num1). style.background ='#00ff04ff';
- document.getElementById('item' +num2). style.background ='#00ff04ff';
- document.getElementById('item' +num3). style.background ='#00ff04ff';
+     title.innerHTML = `${' you'} win`;
+ document.getElementById('item' +num1). style.background ='#1eff00ff';
+ document.getElementById('item' +num2). style.background ='#00ff33ff';
+ document.getElementById('item' +num3). style.background ='#2bff00ff';
 
  setInterval(function(){title.innerHTML += '.'},1000)
- setTimeout(function(){location.reload()},4000 )
+ setTimeout(function(){location.reload()},3000 )
 }
+
+
+// حالة الخسارة / التعادل
+function lose(){
+    title.innerHTML = `oops! game over please try again`;
+    // فتح كل البوكسات باللون الأحمر
+    for(let i=1; i<10; i++){
+        document.getElementById('item'+i).style.background = '#ff0000ff';
+    }
+    setInterval(function(){title.innerHTML += '😭'},1000)
+    setTimeout(function(){location.reload()},3000 )
+}
+
+
 function winnner()
 {
 
+
+
 for(let i = 1; i<10;i++)
-{
-  squares[i] = document.getElementById('item' + i).innerHTML;
+{  
+ squares[i] = document.getElementById('item' + i).innerHTML;
 }
+
 if(squares[1] == squares[2] && squares[2] == squares[3] && squares[1] != '')
 {
 end(1,2,3);
@@ -49,7 +68,13 @@ end(1,5,9);
     {
 end(3,5,7);
     }
+    else {
+        // هنا الشرط لو مفيش ولا واحدة فاضية ومفيش كسبان
+        if(squares.every((sq, i) => i === 0 || sq !== '')) {
+            lose();
+        }
 
+    }
 }
 
 function game(id)
